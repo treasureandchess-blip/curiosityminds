@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Curiosity Minds</title>
+    <meta name="description" content="Create your Curiosity Minds account and join our science community.">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="main-nav">
+        <a href="../index.html" class="site-logo">
+            <span class="logo-icon">✦</span> Curiosity Minds
+        </a>
+
+        <div class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="../science.html">Science</a>
+            <a href="../what-if.html">What If?</a>
+            <a href="../videos.html">Videos</a>
+            <a href="../articles.html">Articles</a>
+            <a href="plans.html">Membership</a>
+            <a href="../community.html">Community</a>
+        </div>
+    </nav>
+</header>
+
+<main class="auth-page">
+    <section class="auth-card">
+
+        <div class="auth-icon">✦</div>
+
+        <h1>Join Curiosity Minds</h1>
+        <p>Create your account and explore a universe of ideas.</p>
+
+        <form id="registerForm">
+
+            <label for="displayName">Display Name</label>
+            <input type="text" id="displayName"
+                placeholder="Choose a display name"
+                maxlength="30" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                placeholder="Create a password"
+                minlength="8" required>
+
+            <button type="submit" class="auth-button" id="registerButton">
+    Create Free Account
+</button>
+
+            <p id="registerMessage" aria-live="polite"></p>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="login.html">Log in</a>
+        </p>
+
+        <p class="auth-terms">
+            By registering, you agree to follow our community guidelines
+            and privacy policy.
+        </p>
+
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2026 Curiosity Minds. All rights reserved.</p>
+</footer>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get("plan");
+
+    const button = document.getElementById("registerButton");
+    const heading = document.querySelector(".auth-card h1");
+
+    if (plan === "premium") {
+        button.textContent = "Continue with Premium";
+        heading.textContent = "Join Curiosity Minds Premium";
+    }
+</script>
+</body>
+</html>
